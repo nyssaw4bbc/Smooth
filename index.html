@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smooth Plan</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0d1417"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Smooth Plan">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f4;--card:#fff;--tx:#14201f;--mu:#5d6b69;--ac:#0f8f86;--care:#b8740f;--sh:#7b8794;--ok:#1f9d63;--no:#d4483b;--skin:#f2d2b8;--ln:#d8e0de;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1417;--card:#162126;--tx:#e8f0ee;--mu:#9bacaa;--ac:#46c2b6;--care:#e0a24a;--sh:#6f7b88;--ok:#3ccf8a;--no:#ff6b5e;--skin:#7a5a48;--ln:#26353a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1417;--card:#162126;--tx:#e8f0ee;--mu:#9bacaa;--ac:#46c2b6;--care:#e0a24a;--sh:#6f7b88;--ok:#3ccf8a;--no:#ff6b5e;--skin:#7a5a48;--ln:#26353a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 16px 96px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0 4px}
+h1{font-size:24px;margin:0}h2{font-size:22px;margin:12px 0 6px}h3{font-size:18px;margin:0 0 6px}
+button{font:inherit;color:inherit;cursor:pointer}
+#th{min-width:48px;min-height:48px;border-radius:24px;border:1px solid var(--ln);background:var(--card);font-size:20px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px;margin:12px 0}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-weight:600;font-size:15px;color:#fff;background:var(--ac)}
+.badge.shift{background:var(--sh)}.badge.care{background:var(--care)}
+.mu{color:var(--mu)}ol{padding-left:22px;margin:8px 0}li{margin:8px 0}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:14px;border:2px solid var(--ln);background:var(--card);font-weight:600;margin:8px 0}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}.btn.no{border-color:var(--no);color:var(--no)}
+.st{font-weight:700;font-size:19px;padding:8px 0}.st.done{color:var(--ok)}.st.missed{color:var(--no)}
+summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+figure{margin:0}figcaption{font-size:16px;color:var(--mu);margin:0 0 16px}
+svg{width:100%;height:auto;display:block;margin:10px 0 6px;background:var(--bg);border-radius:12px}
+svg text{fill:var(--tx);font:13px "DM Sans",sans-serif}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--ln)}
+nav button{flex:1;min-height:56px;border-radius:14px;border:0;background:none;font-weight:600;font-size:17px}
+nav button.on{background:var(--ac);color:#fff}
+.mh{display:flex;align-items:center;justify-content:space-between}.mh button{min-width:56px;min-height:56px;font-size:22px;border-radius:14px;border:1px solid var(--ln);background:var(--card)}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.g b{font-size:13px;color:var(--mu)}
+.c{min-height:58px;border-radius:12px;border:1px solid var(--ln);background:var(--card);padding:2px;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.c i{font-style:normal;font-size:13px;font-weight:700}
+.c.ipl{border-color:var(--ac)}.c.ipl i{color:var(--ac)}.c.care{border-color:var(--care)}.c.care i{color:var(--care)}.c.shift{background:var(--bg)}.c.shift i{color:var(--sh)}
+.c.t{outline:3px solid var(--tx)}.c.pre{opacity:.45}
+.lg{font-size:15px;color:var(--mu);line-height:1.8}
+.big{font-size:40px;font-weight:700;line-height:1.1}
+.bar{height:16px;border-radius:8px;background:var(--ln);overflow:hidden;margin:4px 0 14px}.bar i{display:block;height:100%;background:var(--ac)}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ph img{width:100%;border-radius:12px;display:block}.ph button{min-height:48px;width:100%;margin-top:4px;border-radius:10px;border:1px solid var(--ln);background:var(--card)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;padding:16px}#modal[hidden]{display:none}
+.box{background:var(--card);border-radius:16px;padding:20px;width:100%}
+</style></head><body>
+<header><h1>Smooth Plan</h1><button id="th" aria-label="Switch dark or light mode">☾</button></header>
+<main id="app"></main>
+<nav><button data-t="day">Today</button><button data-t="cal">Calendar</button><button data-t="pro">Progress</button></nav>
+<div id="modal" hidden></div>
+<script>
+var VER=2,SESS=6,P0=dn(2026,11,11),ANCHOR=dn(2026,11,13);
+function dn(y,m,d){return Math.round(Date.UTC(y,m,d)/864e5)}
+function p2(x){return(x<10?"0":"")+x}
+function ymd(n){var d=new Date(n*864e5);return d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate())}
+function nowN(){var d=window.__now?new Date(window.__now):new Date();return dn(d.getFullYear(),d.getMonth(),d.getDate())}
+function fmt(n,o){return new Date(n*864e5).toLocaleDateString("en-US",o||{timeZone:"UTC",weekday:"long",month:"long",day:"numeric"})}
+function $(i){return document.getElementById(i)}
+var S={log:{}};
+try{var r0=localStorage.getItem("smooth.v1");if(r0)S=JSON.parse(r0)}catch(e){}
+function save(){try{localStorage.setItem("smooth.v1",JSON.stringify(S));return true}catch(e){return false}}
+function Q(a){return a.map(function(r,i){return'<rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" rx="5" fill="var(--ac)" fill-opacity=".25" stroke="var(--ac)" stroke-width="2.5"/><text x="'+(r[0]+r[2]/2)+'" y="'+(r[1]+r[3]/2+6)+'" text-anchor="middle" style="font-size:16px;font-weight:700">'+(i+1)+"</text>"}).join("")}
+function G(x,y,w,h,c,r,g){var a=[];for(var i=0;i<r;i++)for(var j=0;j<c;j++){a.push([x+(i%2?c-1-j:j)*(w+g),y+i*(h+g),w,h])}return a}
+function F(l,s,c){return'<figure><svg viewBox="0 0 300 190" role="img" aria-label="'+l+'">'+s+"</svg><figcaption>"+c+"</figcaption></figure>"}
+var SK='fill="var(--skin)"',IMG={};
+IMG.stamp=F("Stamp pattern","<rect x='8' y='8' width='284' height='120' rx='12' "+SK+"/>"+Q(G(20,20,60,46,4,2,8))+"<text x='150' y='160' text-anchor='middle'>Numbers show the order, one square at a time</text>","Flash, lift, then move to the square that touches the last one. No overlap, no gaps, one flash per spot. Optional: draw a grid with a white pencil so you never flash a spot twice.");
+IMG.contact=F("Device flat on skin","<rect x='10' y='108' width='280' height='40' rx='8' "+SK+"/><rect x='100' y='36' width='100' height='64' rx='12' fill='var(--ac)'/><rect x='112' y='100' width='76' height='8' fill='var(--card)' stroke='var(--tx)'/><circle cx='116' cy='108' r='4' fill='var(--ok)'/><circle cx='184' cy='108' r='4' fill='var(--ok)'/><path d='M125 112v18M150 112v18M175 112v18' stroke='#e8b923' stroke-width='3'/><path d='M80 120H30M220 120h50' stroke='var(--tx)' stroke-width='3'/><path d='M38 114l-8 6 8 6M262 114l8 6-8 6' fill='none' stroke='var(--tx)' stroke-width='3'/><text x='150' y='26' text-anchor='middle'>Both sensors touching skin</text>","Window flat on the skin, both sensors touching, skin pulled taut with your free hand. If the device won’t flash, move it slightly instead of forcing it.");
+IMG.pit=F("Armpit close-up","<ellipse cx='150' cy='95' rx='135' ry='85' "+SK+"/>"+Q(G(52,50,56,40,3,2,8))+"<text x='150' y='184' text-anchor='middle'>Arm raised, skin taut</text>","Close-up of the armpit. Raise the arm fully, pull the skin flat, and cover it in 6 squares or fewer.");
+IMG.map=F("Outer bikini area allowed, inner genital skin and anus never","<path d='M24 22Q96 8 168 22L150 150Q96 166 42 150Z' "+SK+"/><path d='M52 40H140L126 96H66Z' fill='var(--ok)' fill-opacity='.5' stroke='var(--ok)' stroke-width='3'/><path d='M80 106H112L106 140H86Z' fill='var(--no)' fill-opacity='.5' stroke='var(--no)' stroke-width='3'/><text x='176' y='60'>Green: outer</text><text x='176' y='78'>bikini skin</text><text x='176' y='122'>Red: never.</text><text x='176' y='140'>Inner genital</text><text x='176' y='158'>skin, anus.</text>","Treat only what your device manual allows. When in doubt, stay on the outer green area.");
+IMG.chest=F("Chest and abdomen","<path d='M70 12Q150 0 230 12L214 44L206 186H94L86 44Z' "+SK+"/>"+Q(G(100,22,30,36,3,4,6))+"<circle cx='115' cy='44' r='8' fill='none' stroke='var(--no)' stroke-width='3'/><circle cx='187' cy='44' r='8' fill='none' stroke='var(--no)' stroke-width='3'/>","Top to bottom in rows. Skip the red nipple spots and any moles. Pull the skin taut where the ribs curve.");
+IMG.arm=F("Arm","<path d='M16 66Q150 40 284 74V122Q150 152 16 112Z' "+SK+"/>"+Q(G(26,68,44,44,5,1,6))+"<text x='16' y='170'>shoulder</text><text x='284' y='170' text-anchor='end'>wrist</text>","One arm at a time from shoulder to wrist. Turn the arm so you can flash the inner arm too, then repeat.");
+IMG.thigh=F("Thigh","<path d='M16 36Q150 14 284 52V150Q150 172 16 150Z' "+SK+"/>"+Q(G(28,46,56,44,4,2,8))+"<text x='16' y='184'>hip</text><text x='284' y='184' text-anchor='end'>knee</text>","Front of the thigh in 2 rows from hip to knee, then repeat on the sides and the back of the leg.");
+IMG.glute=F("Glutes, back view","<ellipse cx='150' cy='95' rx='135' ry='85' "+SK+"/><path d='M150 14V176' stroke='var(--mu)' stroke-dasharray='5 5'/>"+Q(G(41,52,50,38,4,2,8)),"Back view. Use a mirror and put one foot on a chair so the skin is flat. Cover each side separately.");
+IMG.shin=F("Lower leg","<path d='M16 60Q150 40 284 70V124Q150 152 16 110Z' "+SK+"/>"+Q(G(26,64,44,44,5,1,6))+"<text x='16' y='170'>knee</text><text x='284' y='170' text-anchor='end'>ankle</text>","Shin from knee to ankle, then calf. Bony spots feel hotter: keep the window flat and the level low.");
+IMG.foot=F("Top of foot","<path d='M30 110Q60 56 150 66L262 78Q292 108 258 134L50 142Q20 136 30 110Z' "+SK+"/>"+Q(G(70,76,52,42,3,1,6))+"<rect x='238' y='84' width='30' height='40' rx='6' fill='var(--no)' fill-opacity='.35' stroke='var(--no)' stroke-dasharray='4 3' stroke-width='2'/><text x='253' y='148' text-anchor='middle'>toes</text>","Top of the foot only. Skip the toes unless your manual allows them.");
+var Z=[
+{id:"A",n:"Armpits + outer bikini area",m:25,sh:"Armpits: shave with the growth, then lightly against it. Bikini area: stretch the skin and use short strokes. Rinse off all gel.",ip:"Armpits: arm raised, skin taut. Bikini area: outer skin only. Skip inner genital skin, mucous membranes and the anus unless your manual allows them. Keep the window moving between flashes.",im:["pit","map"]},
+{id:"B",n:"Chest + abdomen",m:25,sh:"Shave top to bottom with light strokes and go around moles.",ip:"Skip nipples and moles. Glide in rows and pull the skin taut near the ribs.",im:["chest"]},
+{id:"C",n:"Arms + hands",m:20,sh:"One arm at a time with the growth. Take care at the elbow and wrist.",ip:"Shoulder to wrist. Bend the elbow slightly and keep the window flat on the curve.",im:["arm"]},
+{id:"D",n:"Thighs + glutes",m:30,sh:"Shave thighs with the growth. For the glutes use a mirror and put one foot on a chair.",ip:"Thighs in rows from hip to knee. Glutes: lean or sit so the skin is flat.",im:["thigh","glute"]},
+{id:"E",n:"Lower legs + feet",m:30,sh:"Shave shins with the growth and go slowly around knees and ankle bones.",ip:"Keep shins and ankles on level 3, they feel hotter. Feet: top only.",im:["shin","foot"]}];
+function type(n){var c=((n-ANCHOR)%3+3)%3;if(c==0)return"shift";if(n<P0)return"pre";return c==1?"ipl":"care"}
+function zone(n){var q=0,t=nowN();for(var d=P0;d<n;d++){if(type(d)!="ipl")continue;var s=S.log[ymd(d)];if(s=="done"||(!s&&d>=t))q++}return Z[q%5]}
+function stats(){var q=0,c=[0,0,0,0,0],t=nowN();for(var d=P0;d<=t;d++){if(type(d)=="ipl"&&S.log[ymd(d)]=="done"){c[q%5]++;q++}}return c}
+function stk(){var d=nowN(),s=0,l=S.log;if(type(d)!="shift"&&d>=P0&&!l[ymd(d)])d--;while(d>=P0){if(type(d)!="shift"){if(l[ymd(d)]=="done")s++;else break}d--}return s}
+function cnt(a,b){var t=nowN(),o={d:0,m:0};for(var d=Math.max(a,P0);d<=Math.min(b,t);d++){var y=type(d);if(y=="shift"||y=="pre")continue;var s=S.log[ymd(d)];if(s=="done")o.d++;else if(s=="missed"||d<t)o.m++}return o}
+var sel=nowN(),tab="day",cal=null,msg="";
+function steps(a){return"<ol>"+a.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ol>"}
+var TAN='<div class="card"><h3>Sun and tan</h3><p>Your light tan matters. Avoid new sun or tanning around your sessions and wear SPF 30 or higher on treated skin that is exposed. If the device’s skin sensor refuses to flash, don’t force it.</p></div>';
+function pics(a,open){return"<details"+(open?" open":"")+"><summary>Pictures: how to do it</summary>"+a.map(function(k){return IMG[k]}).join("")+"</details>"}
+function dayHTML(n){
+var t=type(n),s=S.log[ymd(n)],td=nowN(),h="<h2>"+fmt(n)+(n==td?" (today)":"")+"</h2>",b="",z;
+if(t=="shift")return h+'<div class="card"><span class="badge shift">Work shift</span><p>Nothing to do today. Rest your skin.</p></div>';
+if(t=="pre")return h+'<div class="card"><span class="badge shift">Before the plan</span><p>Your plan starts Friday, Dec 11. Rest today.</p></div>';
+if(t=="ipl"){z=zone(n);b='<div class="card"><span class="badge">IPL day, about '+z.m+" min</span><h3>Zone "+z.id+": "+z.n+"</h3>"+steps(["Shower first if you like, warm is fine. Shave the zone, rinse off all gel, then pat the skin completely dry.","Check in a mirror that no hair is left. No lotion, deodorant or perfume. Wait until the skin is cool and calm. If it looks red or irritated, skip today.","Use level 3. Try 4 only if level 3 felt fine and there was no redness a day later. Level 5 is not needed.","Flash the zone square by square (see pictures).","After: fragrance-free moisturizer. For the next 24 hours take only lukewarm showers, and no sauna, pool or hard workout."])+"<p><b>Shaving tip:</b> "+z.sh+"</p><p><b>IPL tip:</b> "+z.ip+"</p></div>"+TAN+pics(["contact","stamp"].concat(z.im),true)}
+if(t=="care")b='<div class="card"><span class="badge care">Care day, 10 min</span><h3>Quick touch-up</h3>'+steps(["Lukewarm shower. Shave armpits and the bikini area if you want them smooth, unless the skin is red or sore.","Moisturize with a fragrance-free lotion. Skip scrubs and perfumed products for 48 hours after IPL.","Check your skin for redness or bumps. No IPL today."])+"</div>";
+if(n>td)b+='<p class="mu">You can tick this off on the day.</p>';
+else if(!s)b+='<button class="btn ok" onclick="mark(\'done\')">✓ Done</button><button class="btn no" onclick="mark(\'missed\')">✕ I couldn’t do it</button>';
+else b+='<div class="st '+s+'">'+(s=="done"?"✓ Done":"✕ Not done")+'</div><button class="btn" onclick="undo()">Undo</button>';
+return h+b+'<p class="lg">Version '+VER+"</p>"}
+function calHTML(){
+var c=cal||(cal=(function(){var d=new Date(sel*864e5);return[d.getUTCFullYear(),d.getUTCMonth()]})()),y=c[0],m=c[1],f=new Date(Date.UTC(y,m,1)).getUTCDay(),nd=new Date(Date.UTC(y,m+1,0)).getUTCDate(),b0=dn(y,m,1),td=nowN();
+var h='<div class="mh"><button onclick="mv(-1)" aria-label="Previous month">‹</button><h2>'+fmt(b0,{timeZone:"UTC",month:"long",year:"numeric"})+'</h2><button onclick="mv(1)" aria-label="Next month">›</button></div><div class="g">'+"SMTWTFS".split("").map(function(x){return"<b>"+x+"</b>"}).join("");
+for(var i=0;i<f;i++)h+="<span></span>";
+for(var d=1;d<=nd;d++){var n=b0+d-1,t=type(n),l=t=="shift"?"S":t=="ipl"?zone(n).id:t=="care"?"C":"",s=S.log[ymd(n)];
+h+='<button class="c '+t+(n==td?" t":"")+'" onclick="pick('+n+')" aria-label="'+fmt(n)+'">'+d+"<i>"+l+(s=="done"?" ✓":s=="missed"?" ✕":"")+"</i></button>"}
+return h+'</div><div class="card lg">S = work shift. A to E = IPL zone. C = care day. ✓ done, ✕ not done.</div>'}
+function mot(p){return p>=100?"Program complete. Next: a touch-up session every 4 to 6 weeks.":p>=75?"Final stretch. You’re almost there.":p>=50?"Halfway. The hard part is behind you.":p>=25?"A quarter done. Keep the rhythm.":"Every session counts. Start with the next one."}
+function progHTML(){
+var c=stats(),t=nowN(),k=stk(),tot=0,h="<h2>Your progress</h2>";
+h+='<div class="card"><h3>Daily streak</h3><div class="big">'+k+" day"+(k==1?"":"s")+'</div><p class="mu">Planned days done in a row. Work shifts don’t break it.</p></div><div class="card"><h3>Zones</h3>';
+Z.forEach(function(z,i){var p=Math.min(100,Math.round(c[i]/SESS*100));tot+=Math.min(c[i],SESS);h+="<div>"+z.id+": "+z.n+'</div><div class="bar" role="img" aria-label="'+p+' percent"><i style="width:'+p+'%"></i></div><div class="mu" style="margin-top:-8px;margin-bottom:12px">'+c[i]+" of "+SESS+" sessions ("+p+"%)</div>"});
+var op=Math.round(tot/(SESS*5)*100);
+h+='<h3>Whole program: '+op+'%</h3><div class="bar"><i style="width:'+op+'%"></i></div><p>'+mot(op)+"</p></div>";
+var d0=new Date(t*864e5),wa=t-d0.getUTCDay(),w=cnt(wa,wa+6),ma=dn(d0.getUTCFullYear(),d0.getUTCMonth(),1),mo=cnt(ma,dn(d0.getUTCFullYear(),d0.getUTCMonth()+1,0));
+h+='<div class="card"><h3>This week</h3><p>'+w.d+" done, "+w.m+' missed or not marked.</p><h3>This month</h3><p>'+mo.d+" done, "+mo.m+' missed or not marked.</p></div>';
+h+='<div class="card"><h3>My motivation</h3><p class="mu">Add pictures from your phone that keep you going. They stay on this device only.</p>'+(msg?'<p class="st missed">'+msg+"</p>":"");
+var ph=S.ph||[];if(ph.length)h+='<div class="ph">'+ph.map(function(u,i){return'<div><img src="'+u+'" alt="My motivation picture"><button onclick="rmPic('+i+')">Remove</button></div>'}).join("")+"</div>";
+if(ph.length<6)h+='<label class="btn">+ Add a picture<input type="file" accept="image/*" hidden onchange="addPic(this)"></label>';
+return h+"</div>"}
+function addPic(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);S.ph=S.ph||[];S.ph.push(c.toDataURL("image/jpeg",.7));msg="";if(!save()){S.ph.pop();msg="Not enough space to save that picture."}render()};im.onerror=function(){msg="That file couldn’t be opened.";render()};im.src=r.result};r.readAsDataURL(f)}
+function rmPic(i){ask("Remove this picture?",function(){S.ph.splice(i,1);save();render()},"Yes, remove")}
+function render(){
+$("app").innerHTML=tab=="day"?dayHTML(sel):tab=="cal"?calHTML():progHTML();
+var bs=document.querySelectorAll("nav button");for(var i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute("data-t")==tab?"on":""}
+function mv(d){var m=cal[1]+d,y=cal[0];if(m<0){m=11;y--}if(m>11){m=0;y++}cal=[y,m];render()}
+function pick(n){sel=n;tab="day";render();window.scrollTo(0,0)}
+function mark(v){S.log[ymd(sel)]=v;save();render()}
+function ask(m,y,l){var d=$("modal");d.hidden=false;d.innerHTML='<div class="box"><p>'+m+'</p><button class="btn" onclick="cl()">Keep it</button><button class="btn no" id="yy">'+(l||"Yes, undo")+"</button></div>";$("yy").onclick=function(){cl();y()}}
+function cl(){$("modal").hidden=true}
+function undo(){ask("Undo this session? Your zone rotation and progress will change.",function(){delete S.log[ymd(sel)];save();render()})}
+var bn=document.querySelectorAll("nav button");for(var i=0;i<bn.length;i++)bn[i].onclick=function(){tab=this.getAttribute("data-t");if(tab=="day")sel=nowN();render()};
+var rt=document.documentElement;try{var tv=localStorage.getItem("smooth.th");if(tv)rt.setAttribute("data-theme",tv)}catch(e){}
+$("th").onclick=function(){var cur=rt.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),nx=cur=="dark"?"light":"dark";rt.setAttribute("data-theme",nx);try{localStorage.setItem("smooth.th",nx)}catch(e){}};
+render();
+</script></body></html>
